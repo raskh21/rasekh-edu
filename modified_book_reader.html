@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ابزار کمک آموزشی دوره سوم دبستان /Raseekh&Ai </title>
+  <script src='https://unpkg.com/tesseract.js@v4.0.2/dist/tesseract.min.js'></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip-utils/0.1.0/jszip-utils.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/howler/2.2.3/howler.min.js"></script>
+  <style>
+    
+:root {
+  --primary-color: #667eea;
+  --secondary-color: #764ba2;
+  --success-color: #56ab2f;
+  --warning-color: #f093fb;
+  --danger-color: #ff4757;
+  --light-color: #f8f9fa;
+  --dark-color: #343a40;
+  --text-color: #000000;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+  min-height: 100vh;
+  color: #333;
+  direction: rtl;
+}
+
+.container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    .header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .header h1 {
+      color: white;
+      font-size: 2.5rem;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    }
+    .header p {
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 1.2rem;
+    }
+    .main-content {
+      display: grid;
+      grid-template-columns: 1fr 2fr;
+      gap: 30px;
+      margin-bottom: 30px;
+    }
+    .sidebar {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+      height: fit-content;
+    }
+    .main-panel {
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 20px;
+      padding: 30px;
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+    }
+    .profile-section {
+      text-align: center;
+      margin-bottom: 25px;
+      padding: 20px;
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+      border-radius: 15px;
+      color: white;
+    }
+    .profile-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+      font-size: 2rem;
+      color: white;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      overflow: hidden;
+      position: relative;
+    }
+    .profile-avatar:hover {
+      transform: scale(1.05);
+    }
+    .profile-avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 50%;
+    }
+    .book-selection {
+      margin-bottom: 25px;
+    }
+    .book-selection h4 {
+      margin-bottom: 15px;
+      color: #333;
+    }
+    .book-options {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+    }
+    .book-option {
+      background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+      padding: 15px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .book-option:hover {
+      transform: translateX(-5px);
+    }
+    .book-option.active {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+    }
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+    .book-card {
+      background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+      border-radius: 15px;
+      padding: 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+      height: 220px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .book-card:hover {
+      transform: translateY(-5px);
+    }
+    .book-cover {
+      width: 100px;
+      height: 140px;
+      margin: 0 auto 15px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      overflow: hidden;
+    }
+    .book-cover img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .book-title {
+      font-weight: bold;
+      font-size: 0.9rem;
+      color: #333;
+    }
+    .pages-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      gap: 15px;
+      margin-top: 20px;
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 10px;
+      background: rgba(255, 255, 255, 0.5);
+      border-radius: 15px;
+    }
+    .page-thumbnail {
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      height: 160px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .page-thumbnail:hover {
+      border-color: var(--primary-color);
+      transform: scale(1.05);
+    }
+    .page-preview {
+      width: 100%;
+      height: 120px;
+      background: #f8f9fa;
+      border-radius: 5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+    .page-preview img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+    .page-number {
+      font-size: 0.8rem;
+      color: #666;
+      font-weight: bold;
+    }
+    .pagination {
+      display: flex;
+      justify-content: center;
+      margin-top: 20px;
+      gap: 10px;
+    }
+    .pagination button {
+      padding: 8px 15px;
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+    .pagination button:disabled {
+      background: #ccc;
+      cursor: not-allowed;
+    }
+    .page-viewer-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.9);
+      overflow: hidden;
+    }
+    .page-viewer-content {
+      position: relative;
+      width: 90%;
+      height: 90%;
+      margin: 5% auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .page-viewer-img-container {
+      width: 100%;
+      height: 70vh;
+      overflow: auto;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      border-radius: 10px;
+      box-shadow: 0 5px 25px rgba(0, 0, 0, 0.5);
+      margin-bottom: 15px;
+      cursor: grab;
+      position: relative;
+      background: #f0f0f0;
+    }
+    .page-viewer-img-container.dragging {
+      cursor: grabbing;
+    }
+    #zoomWrapper {
+        transform-origin: center center;
+        transition: transform 0.3s ease;
+        position: relative;
+    }
+    .page-viewer-img {
+      max-width: none;
+      max-height: none;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      user-select: none;
+      display: block;
+      margin: auto;
+    }
+    #writingLayer {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: auto;
+        z-index: 100;
+    }
+    .page-text-input {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px dashed #333;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--text-color);
+        transform-origin: top left;
+        pointer-events: auto;
+        min-width: 100px;
+        z-index: 1000;
+    }
+    .page-text-span {
+        position: absolute;
+        background: rgba(255, 255, 255, 0.7);
+        border: 1px dashed #333;
+        padding: 2px 4px;
+        border-radius: 3px;
+        font-size: 16px;
+        font-weight: bold;
+        color: var(--text-color);
+        cursor: pointer;
+        transform-origin: top left;
+        white-space: nowrap;
+        z-index: 100;
+    }
+    
+    .writing-tools {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 10px;
+        padding: 10px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        display: flex;
+        gap: 8px;
+        z-index: 1000;
+        flex-wrap: wrap;
+        max-width: 90%;
+    }
+    
+    .tool-btn {
+        padding: 8px 12px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        font-size: 0.8rem;
+        font-weight: bold;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+    }
+    
+    .tool-btn.save {
+        background: var(--success-color);
+        color: white;
+    }
+    
+    .tool-btn.clear {
+        background: var(--danger-color);
+        color: white;
+    }
+    
+    .tool-btn.edit {
+        background: var(--warning-color);
+        color: white;
+    }
+    
+    .tool-btn.write {
+        background: var(--primary-color);
+        color: white;
+    }
+    
+    .tool-btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+    }
+    
+    .color-picker-container {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        margin-right: 10px;
+    }
+    
+    .color-picker-label {
+        font-size: 0.8rem;
+        font-weight: bold;
+    }
+    
+    .color-picker {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+    }
+    
+    .color-option {
+        width: 25px;
+        height: 25px;
+        border-radius: 50%;
+        cursor: pointer;
+        border: 2px solid transparent;
+        transition: all 0.2s ease;
+    }
+    
+    .color-option:hover {
+        transform: scale(1.1);
+    }
+    
+    .color-option.active {
+        border-color: #333;
+        box-shadow: 0 0 5px rgba(0, 0, 0, 0.5);
+    }
+    
+    .lesson-box {
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 10px;
+      margin-top: 5px;
+      max-width: 80%;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      direction: rtl;
+      text-align: right;
+      display: none;
+    }
+    .lesson-box h3 {
+      color: var(--primary-color);
+      margin-bottom: 5px;
+      font-size: 1rem;
+    }
+    .lesson-box p {
+      line-height: 1.4;
+      color: #333;
+      font-size: 0.9rem;
+    }
+    .page-viewer-controls {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .controls-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      width: 100%;
+    }
+    .zoom-btn {
+      padding: 8px 15px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .page-viewer-close {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      z-index: 2001;
+    }
+    .btn {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      margin: 2px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      font-size: 0.9rem;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+      color: white;
+    }
+    .btn-warning {
+      background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+      color: white;
+    }
+    .hidden {
+      display: none !important;
+    }
+    .notification {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      z-index: 3000;
+      padding: 15px 25px;
+      border-radius: 10px;
+      color: white;
+      font-weight: bold;
+      max-width: 350px;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: slideIn 0.3s ease-out;
+    }
+    @keyframes slideIn {
+      from { transform: translateX(100%); opacity: 0; }
+      to { transform: translateX(0); opacity: 1; }
+    }
+    .notification.success {
+      background: linear-gradient(135deg, var(--success-color) 0%, #a8e6cf 100%);
+    }
+    .notification.error {
+      background: linear-gradient(135deg, #ff416c 0%, #ff4b2b 100%);
+    }
+    .profile-modal {
+      display: none;
+      position: fixed;
+      z-index: 2000;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.7);
+      justify-content: center;
+      align-items: center;
+    }
+    .profile-modal-content {
+      background-color: white;
+      padding: 30px;
+      border-radius: 15px;
+      width: 90%;
+      max-width: 500px;
+      direction: rtl;
+    }
+    .profile-modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+    .profile-modal-close {
+      font-size: 28px;
+      cursor: pointer;
+    }
+    .profile-form-group {
+      margin-bottom: 20px;
+    }
+    .profile-form-group label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: bold;
+    }
+    .profile-form-group input {
+      width: 100%;
+      padding: 12px;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      font-size: 16px;
+    }
+    .audio-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      justify-content: center;
+    }
+    .audio-control-btn {
+      background: var(--success-color);
+      color: white;
+      border: none;
+      border-radius: 5px;
+      padding: 6px 12px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: all 0.3s ease;
+      font-size: 0.8rem;
+    }
+    .audio-control-btn:hover {
+      background: #4caf50;
+    }
+    .audio-progress {
+      width: 100%;
+      height: 4px;
+      background-color: rgba(0, 0, 0, 0.1);
+      border-radius: 3px;
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .audio-progress-bar {
+      height: 100%;
+      background-color: var(--success-color);
+      width: 0%;
+      transition: width 0.3s ease;
+    }
+    .audio-status {
+      margin-top: 8px;
+      font-size: 0.8rem;
+      color: var(--dark-color);
+      text-align: center;
+    }
+    .loader {
+      border: 4px solid #f3f3f3;
+      border-top: 4px solid var(--primary-color);
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      animation: spin 1s linear infinite;
+      margin: 20px auto;
+    }
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    #storyBox {
+      display: none;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 10px;
+      padding: 15px;
+      margin-top: 10px;
+      max-width: 80%;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      direction: rtl;
+      text-align: right;
+      overflow-y: auto;
+      max-height: 250px;
+    }
+    #storyBox h3 {
+      color: var(--primary-color);
+      margin-bottom: 10px;
+    }
+    @media (max-width: 768px) {
+      .main-content {
+        grid-template-columns: 1fr;
+      }
+      .header h1 {
+        font-size: 2rem;
+      }
+      .books-grid {
+        grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+      }
+      .pages-container {
+        grid-template-columns: repeat(auto-fill, minmax(80px, 1fr));
+      }
+      .page-viewer-content {
+        width: 95%;
+        height: 95%;
+        margin: 2.5% auto;
+      }
+      .page-viewer-controls {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .controls-row {
+        flex-direction: column;
+        gap: 5px;
+      }
+      .writing-tools {
+        position: relative;
+        top: auto;
+        left: auto;
+        margin-bottom: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .page-viewer-img-container {
+        height: 60vh;
+      }
+    }
+  
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>🌟 ابزار کمک آموزشی/Rasekh&Ai🌟</h1>
+      <p>دوره سوم دبستان - آموزش هوشمند و تعاملی/Rasekh&Ai</p>
+    </div>
+    <div class="main-content">
+      <aside class="sidebar">
+        <div class="profile-section">
+          <div class="profile-avatar" id="profileAvatar">👨‍🎓</div>
+          <input type="file" id="profileImageInput" accept="image/*" style="display: none;">
+          <h3 id="studentName">دانش‌آموز عزیز</h3>
+          <p>دوره سوم دبستان</p>
+          <button id="editProfileBtn" class="btn btn-primary" style="margin-top: 10px; padding: 8px 15px; font-size: 0.9rem;">✏️ ویرایش پروفایل</button>
+        </div>
+        <div class="book-selection">
+          <h4>📚 انتخاب کتاب درسی</h4>
+          <div class="book-options" id="bookOptions">
+            <div class="book-option" data-book="riazi"><span>🔢</span><span>ریاضی سوم</span></div>
+            <div class="book-option" data-book="farsi"><span>📝</span><span>فارسی سوم</span></div>
+            <div class="book-option" data-book="oloom"><span>🌱</span><span>علوم سوم</span></div>
+            <div class="book-option" data-book="quran"><span>📖</span><span>آموزش قرآن</span></div>
+            <div class="book-option" data-book="hedayat"><span>☪️</span><span>هدایه‌های آسمانی</span></div>
+            <div class="book-option" data-book="ejtema"><span>👥</span><span>مطالعات اجتماعی</span></div>
+            <div class="book-option" data-book="negarsh"><span>✍️</span><span>نگارش و املا</span></div>
+            <div class="book-option" data-book="maharat"><span>🧠</span><span>خلاصه سال گذشته</span></div>
+          </div>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <div id="bookLibraryScreen">
+          <h4>📚 کتابخانه درسی</h4>
+          <div class="books-grid" id="booksGrid"></div>
+        </div>
+        <div id="lessonsScreen" class="hidden">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+            <h3 id="currentBookTitle">📖 دروس کتاب</h3>
+            <button class="btn btn-warning" id="backToBooksBtn">بازگشت به کتاب‌ها</button>
+          </div>
+          <div class="pages-container" id="pagesContainer"></div>
+          <div class="pagination" id="pagination">
+            <button id="prevPageBtn">صفحه قبل</button>
+            <span id="pageInfo">صفحه 1 از 1</span>
+            <button id="nextPageBtn">صفحه بعد</button>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <div id="pageViewerModal" class="page-viewer-modal">
+    <div class="page-viewer-content">
+      <span class="page-viewer-close" id="closePageViewer">&times;</span>
+      
+      <!-- Writing Tools Panel -->
+      <div class="writing-tools" id="writingTools">
+        <button class="tool-btn save" id="saveNotesBtn">
+          💾 ذخیره
+        </button>
+        <button class="tool-btn clear" id="clearNotesBtn">
+          🗑️ پاک کردن
+        </button>
+        <button class="tool-btn edit" id="editModeBtn">
+          ✏️ ویرایش
+        </button>
+        <button class="tool-btn write" id="writeModeBtn">
+          ✍️ نوشتن
+        </button>
+        
+        <!-- Color Picker -->
+        <div class="color-picker-container">
+          <span class="color-picker-label">رنگ:</span>
+          <div class="color-option active" style="background-color: #000000;" data-color="#000000"></div>
+          <div class="color-option" style="background-color: #ff0000;" data-color="#ff0000"></div>
+          <div class="color-option" style="background-color: #0000ff;" data-color="#0000ff"></div>
+          <div class="color-option" style="background-color: #008000;" data-color="#008000"></div>
+          <div class="color-option" style="background-color: #ff8c00;" data-color="#ff8c00"></div>
+          <div class="color-option" style="background-color: #800080;" data-color="#800080"></div>
+        </div>
+        
+        <!-- دکمه ذخیره فایل صوتی -->
+        <button class="tool-btn save" id="saveAudioBtn">
+          💾 ذخیره صدا
+        </button>
+      </div>
+      
+      <div class="page-viewer-img-container" id="imgContainer">
+        <div id="zoomWrapper">
+            <img class="page-viewer-img" id="pageViewerImg" src="" alt="صفحه کتاب">
+            <div id="writingLayer"></div>
+        </div>
+      </div>
+      
+      <div id="lessonBox" class="lesson-box">
+        <h3 id="lessonTitle">عنوان درس</h3>
+        <p id="lessonDescription">توضیحات درس</p>
+        <div class="audio-progress">
+          <div class="audio-progress-bar" id="audioProgressBar"></div>
+        </div>
+        <div class="audio-controls">
+          <button class="audio-control-btn" id="pauseAudioBtn" style="display: none;">
+            <span id="pausePlayIcon">⏸️</span>
+          </button>
+          <button class="audio-control-btn" id="stopAudioBtn" style="display: none;">⏹️</button>
+        </div>
+      </div>
+      
+      <div class="page-viewer-controls">
+        <div class="controls-row">
+          <button class="btn btn-primary" id="viewerPrevBtn">◀ قبلی</button>
+          <button class="btn btn-primary" id="viewerNextBtn">بعدی ▶</button>
+          <button class="zoom-btn" id="playAudioBtn">🔊 پخش درس</button>
+          <span id="viewerPageInfo" style="color: white; padding: 8px 15px; background: rgba(255,255,255,0.2); border-radius: 5px;">صفحه 1 از 1</span>
+          <button id="btnCreateStory" class="btn">🎨 داستان‌پردازی</button>
+          <button id="btnPlayStory" class="btn">🔊 پخش داستان</button>
+        </div>
+        <div id="audioStatus" class="audio-status" style="display: none;"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="profileModal" class="profile-modal">
+    <div class="profile-modal-content">
+      <div class="profile-modal-header">
+        <h2>ویرایش پروفایل</h2>
+        <span class="profile-modal-close" id="closeProfileModal">&times;</span>
+      </div>
+      <div class="profile-form-group">
+        <label for="studentNameInput">نام دانش‌آموز:</label>
+        <input type="text" id="studentNameInput" placeholder="نام خود را وارد کنید">
+      </div>
+      <div class="profile-form-group">
+        <label for="profileImageInputModal">عکس پروفایل:</label>
+        <input type="file" id="profileImageInputModal" accept="image/*">
+      </div>
+      <div style="text-align: left;">
+        <button class="btn btn-primary" id="saveProfileBtn">ذخیره تغییرات</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="storyBox"></div>
+
+  <script>
+    // ---------------- داده‌های کتاب‌ها ----------------
+    const booksData = {
+        riazi: { 
+            title: "ریاضی سوم دبستان", 
+            icon: "🔢", 
+            color: "#667eea", 
+            pages: Array.from({length: 152}, (_, i) => `books/riazi/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        farsi: { 
+            title: "فارسی سوم دبستان", 
+            icon: "📝", 
+            color: "#ff9a9e", 
+            pages: Array.from({length: 136}, (_, i) => `books/farsi/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        oloom: { 
+            title: "علوم سوم دبستان", 
+            icon: "🌱", 
+            color: "#56ab2f", 
+            pages: Array.from({length: 128}, (_, i) => `books/oloom/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        quran: { 
+            title: "آموزش قرآن سوم", 
+            icon: "📖", 
+            color: "#f093fb", 
+            pages: Array.from({length: 128}, (_, i) => `books/quran/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        hedayat: { 
+            title: "هدایه‌های آسمانی", 
+            icon: "☪️", 
+            color: "#8e44ad", 
+            pages: Array.from({length: 128}, (_, i) => `books/hedayat/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        ejtema: { 
+            title: "مطالعات اجتماعی", 
+            icon: "👥", 
+            color: "#3498db", 
+            pages: Array.from({length: 104}, (_, i) => `books/ejtema/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        negarsh: { 
+            title: "نگارش و املا", 
+            icon: "✍️", 
+            color: "#e67e22", 
+            pages: Array.from({length: 104}, (_, i) => `books/negarsh/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        },
+        maharat: { 
+            title: "خلاصه سال گذشته", 
+            icon: "🧠", 
+            color: "#9b59b6", 
+            pages: Array.from({length: 10}, (_, i) => `books/maharat/${i+1}.jpg`), 
+            audioFormat: "wav" 
+        }
+    };
+
+    // ---------------- متغیرها ----------------
+    let currentBook = null;
+    let currentPageIndex = 0;
+    let studentProgress = { name: 'دانش‌آموز عزیز', profileImage: null };
+    let currentUtterance = null;
+    let voices = [];
+    let persianVoice = null;
+    let currentHowl = null;
+    let currentBookKey = null;
+    let isEditMode = false;
+    let isWriteMode = true;
+    let selectedTextColor = '#000000';
+    let currentZoom = 0.8;
+
+    let pageNotes = {};
+    const NOTES_STORAGE_KEY = 'smartBookPageNotes';
+
+    // ---------------- عناصر DOM ----------------
+    const elements = {
+        bookLibraryScreen: document.getElementById('bookLibraryScreen'),
+        booksGrid: document.getElementById('booksGrid'),
+        profileAvatar: document.getElementById('profileAvatar'),
+        profileImageInput: document.getElementById('profileImageInput'),
+        bookOptions: document.getElementById('bookOptions'),
+        pagesContainer: document.getElementById('pagesContainer'),
+        currentBookTitle: document.getElementById('currentBookTitle'),
+        prevPageBtn: document.getElementById('prevPageBtn'),
+        nextPageBtn: document.getElementById('nextPageBtn'),
+        pageInfo: document.getElementById('pageInfo'),
+        backToBooksBtn: document.getElementById('backToBooksBtn'),
+        pageViewerModal: document.getElementById('pageViewerModal'),
+        pageViewerImg: document.getElementById('pageViewerImg'),
+        imgContainer: document.getElementById('imgContainer'),
+        zoomWrapper: document.getElementById('zoomWrapper'),
+        writingLayer: document.getElementById('writingLayer'),
+        closePageViewer: document.getElementById('closePageViewer'),
+        viewerPrevBtn: document.getElementById('viewerPrevBtn'),
+        viewerNextBtn: document.getElementById('viewerNextBtn'),
+        viewerPageInfo: document.getElementById('viewerPageInfo'),
+        lessonsScreen: document.getElementById('lessonsScreen'),
+        studentName: document.getElementById('studentName'),
+        editProfileBtn: document.getElementById('editProfileBtn'),
+        profileModal: document.getElementById('profileModal'),
+        closeProfileModal: document.getElementById('closeProfileModal'),
+        studentNameInput: document.getElementById('studentNameInput'),
+        profileImageInputModal: document.getElementById('profileImageInputModal'),
+        saveProfileBtn: document.getElementById('saveProfileBtn'),
+        zoomInBtn: document.getElementById('zoomInBtn'),
+        zoomOutBtn: document.getElementById('zoomOutBtn'),
+        lessonBox: document.getElementById('lessonBox'),
+        lessonTitle: document.getElementById('lessonTitle'),
+        lessonDescription: document.getElementById('lessonDescription'),
+        audioProgressBar: document.getElementById('audioProgressBar'),
+        pauseAudioBtn: document.getElementById('pauseAudioBtn'),
+        stopAudioBtn: document.getElementById('stopAudioBtn'),
+        pausePlayIcon: document.getElementById('pausePlayIcon'),
+        playAudioBtn: document.getElementById('playAudioBtn'),
+        audioStatus: document.getElementById('audioStatus'),
+        btnCreateStory: document.getElementById('btnCreateStory'),
+        btnPlayStory: document.getElementById('btnPlayStory'),
+        storyBox: document.getElementById('storyBox'),
+        writingTools: document.getElementById('writingTools'),
+        saveNotesBtn: document.getElementById('saveNotesBtn'),
+        clearNotesBtn: document.getElementById('clearNotesBtn'),
+        editModeBtn: document.getElementById('editModeBtn'),
+        writeModeBtn: document.getElementById('writeModeBtn'),
+        saveAudioBtn: document.getElementById('saveAudioBtn')
+    };
+
+    // ---------------- مدیریت صدا - نسخه ساده‌شده ----------------
+    function checkAudioFile(imagePath) {
+        elements.playAudioBtn.disabled = true;
+        elements.playAudioBtn.textContent = '🔊 پخش درس';
+        elements.audioStatus.style.display = 'none';
+        
+        const pageMatch = imagePath.match(/(\d+)\.(jpg|jpeg|png)$/i);
+        if (!pageMatch) return;
+        
+        const pageNumber = pageMatch[1];
+        const audioPath = `books/${currentBookKey}/${pageNumber}.wav`;
+        
+        // در این نسخه، فرض می‌کنیم فایل صوتی وجود دارد
+        // چون با سرور محلی اجرا می‌شود
+        elements.playAudioBtn.disabled = false;
+        elements.audioStatus.textContent = 'فایل صوتی آماده است';
+        elements.audioStatus.style.display = 'block';
+    }
+
+    function handlePlayAudioClick() {
+        if (!currentBookKey) return;
+        
+        const pageNumber = currentPageIndex + 1;
+        const audioPath = `books/${currentBookKey}/${pageNumber}.wav`;
+        
+        if (currentHowl && currentHowl.playing()) {
+            // اگر در حال پخش است، متوقف کن
+            currentHowl.stop();
+            elements.playAudioBtn.textContent = '🔊 پخش درس';
+            elements.audioStatus.textContent = 'متوقف شد';
+        } else {
+            // پخش فایل صوتی با Howler.js
+            currentHowl = new Howl({
+                src: [audioPath],
+                html5: true,
+                format: ['wav'],
+                onplay: () => {
+                    elements.playAudioBtn.textContent = '⏸️ توقف صدا';
+                    elements.audioStatus.textContent = 'در حال پخش...';
+                },
+                onend: () => {
+                    elements.playAudioBtn.textContent = '🔊 پخش درس';
+                    elements.audioStatus.textContent = 'پخش به پایان رسید';
+                },
+                onloaderror: (id, error) => {
+                    console.error('Error loading audio:', error);
+                    elements.playAudioBtn.textContent = '🔊 پخش درس';
+                    elements.audioStatus.textContent = 'خطا در بارگذاری صدا';
+                    showNotification('خطا در بارگذاری فایل صوتی', 'error');
+                },
+                onplayerror: (id, error) => {
+                    console.error('Error playing audio:', error);
+                    elements.playAudioBtn.textContent = '🔊 پخش درس';
+                    elements.audioStatus.textContent = 'خطا در پخش صدا';
+                    showNotification('خطا در پخش فایل صوتی', 'error');
+                }
+            });
+            
+            currentHowl.play();
+        }
+    }
+
+    function stopPageAudio() {
+        if (currentHowl) {
+            currentHowl.stop();
+        }
+        elements.playAudioBtn.textContent = '🔊 پخش درس';
+        elements.audioStatus.style.display = 'none';
+    }
+
+    // ---------------- مقداردهی اولیه ----------------
+    function initApp() {
+        // بررسی اینکه آیا از سرور محلی اجرا می‌شود
+        if (window.location.protocol === 'file:') {
+            showNotification(
+                '⚠️ لطفاً از سرور محلی استفاده کنید. در خط فرمان اجرا کنید: python -m http.server 8000',
+                'error',
+                10000
+            );
+        }
+        
+        loadStudentProgress();
+        loadAllNotes();
+        renderBookLibrary();
+        setupEventListeners();
+        setupBookSelection();
+        checkUserProfile();
+        loadVoices();
+        
+        elements.zoomInBtn.style.display = 'none';
+        elements.zoomOutBtn.style.display = 'none';
+        
+        if (speechSynthesis.onvoiceschanged !== undefined) {
+            speechSynthesis.onvoiceschanged = loadVoices;
+        }
+    }
+
+    // ---------------- صدا (TTS) ----------------
+    function loadVoices() {
+        voices = speechSynthesis.getVoices();
+        persianVoice = voices.find(v => v.lang === 'fa-IR') || voices.find(v => v.lang.includes('fa')) || voices[0];
+    }
+
+    // ---------------- رویدادها ----------------
+    function setupEventListeners() {
+        elements.profileAvatar.addEventListener('click', () => elements.profileImageInput.click());
+        elements.profileImageInput.addEventListener('change', handleProfileImageUpload);
+        elements.editProfileBtn.addEventListener('click', openProfileModal);
+        elements.closeProfileModal.addEventListener('click', closeProfileModal);
+        elements.saveProfileBtn.addEventListener('click', saveProfile);
+        elements.profileImageInputModal.addEventListener('change', handleProfileImageUploadFromModal);
+
+        elements.backToBooksBtn.addEventListener('click', backToBookLibrary);
+        elements.prevPageBtn.addEventListener('click', showPrevPage);
+        elements.nextPageBtn.addEventListener('click', showNextPage);
+        elements.closePageViewer.addEventListener('click', closePageViewer);
+        elements.viewerPrevBtn.addEventListener('click', showViewerPrevPage);
+        elements.viewerNextBtn.addEventListener('click', showViewerNextPage);
+        
+        elements.playAudioBtn.addEventListener('click', handlePlayAudioClick);
+        elements.stopAudioBtn.addEventListener('click', stopAudio);
+
+        elements.btnCreateStory.addEventListener('click', createStory);
+        elements.btnPlayStory.addEventListener('click', playStory);
+
+        // Writing tools event listeners
+        elements.saveNotesBtn.addEventListener('click', saveCurrentPageNotes);
+        elements.clearNotesBtn.addEventListener('click', clearPageNotes);
+        elements.editModeBtn.addEventListener('click', toggleEditMode);
+        elements.writeModeBtn.addEventListener('click', toggleWriteMode);
+
+        // فعال کردن نوشتن روی تصویر
+        elements.writingLayer.addEventListener('click', handleCanvasClick);
+        
+        // رویدادهای انتخاب رنگ
+        document.querySelectorAll('.color-option').forEach(option => {
+            option.addEventListener('click', function() {
+                document.querySelectorAll('.color-option').forEach(opt => opt.classList.remove('active'));
+                this.classList.add('active');
+                selectedTextColor = this.dataset.color;
+                showNotification(`رنگ متن به ${selectedTextColor} تغییر کرد`, 'success', 2000);
+            });
+        });
+
+        window.addEventListener('click', e => {
+            if (e.target === elements.pageViewerModal) closePageViewer();
+            if (e.target === elements.profileModal) closeProfileModal();
+        });
+    }
+    
+    // ---------------- کتابخانه ----------------
+    function renderBookLibrary() {
+        elements.booksGrid.innerHTML = '';
+        Object.entries(booksData).forEach(([key, book]) => {
+            const card = document.createElement('div');
+            card.className = 'book-card';
+            card.dataset.bookKey = key;
+            card.innerHTML = `
+                <div class="book-cover" style="background: ${book.color}">
+                    <img src="${book.pages[0]}" onerror="this.src='https://via.placeholder.com/100x140/cccccc/000000?text=Not+Found'" alt="${book.title}">
+                </div>
+                <div class="book-title">${book.title}</div>
+            `;
+            card.addEventListener('click', () => selectBook(key));
+            elements.booksGrid.appendChild(card);
+        });
+    }
+
+    function selectBook(key) {
+        currentBook = booksData[key];
+        currentBookKey = key;
+        showLessonsScreen();
+        showNotification(`کتاب ${currentBook.title} انتخاب شد`, 'success');
+    }
+
+    function backToBookLibrary() {
+        elements.bookLibraryScreen.classList.remove('hidden');
+        elements.lessonsScreen.classList.add('hidden');
+        document.querySelectorAll('.book-option').forEach(o => o.classList.remove('active'));
+        currentBook = null;
+        currentBookKey = null;
+    }
+
+    // ---------------- انتخاب کتاب از سایدبار ----------------
+    function setupBookSelection() {
+        document.querySelectorAll('.book-option').forEach(option => {
+            option.addEventListener('click', function () {
+                document.querySelectorAll('.book-option').forEach(o => o.classList.remove('active'));
+                this.classList.add('active');
+                selectBook(this.dataset.book);
+            });
+        });
+    }
+
+    function showLessonsScreen() {
+        elements.bookLibraryScreen.classList.add('hidden');
+        elements.lessonsScreen.classList.remove('hidden');
+        elements.currentBookTitle.textContent = `📖 ${currentBook.title}`;
+        renderPageThumbnails();
+        updatePaginationInfo(1, currentBook.pages.length);
+    }
+
+    function renderPageThumbnails() {
+        elements.pagesContainer.innerHTML = '';
+        currentBook.pages.forEach((pagePath, index) => {
+            const pageEl = document.createElement('div');
+            pageEl.className = 'page-thumbnail';
+            pageEl.innerHTML = `
+                <div class="page-preview">
+                    <img src="${pagePath}" onerror="this.src='https://via.placeholder.com/120x120/cccccc/000000?text=Error'" alt="صفحه ${index + 1}" loading="lazy">
+                </div>
+                <div class="page-number">صفحه ${index + 1}</div>
+            `;
+            pageEl.addEventListener('click', () => showPageInViewer(index));
+            elements.pagesContainer.appendChild(pageEl);
+        });
+    }
+
+    function showPrevPage() { 
+        const currentPage = parseInt(elements.pageInfo.textContent.match(/\d+/)[0]);
+        const totalPages = parseInt(elements.pageInfo.textContent.match(/\d+/g)[1]);
+        if (currentPage > 1) {
+            updatePaginationInfo(currentPage - 1, totalPages);
+        }
+    }
+    
+    function showNextPage() { 
+        const currentPage = parseInt(elements.pageInfo.textContent.match(/\d+/)[0]);
+        const totalPages = parseInt(elements.pageInfo.textContent.match(/\d+/g)[1]);
+        if (currentPage < totalPages) {
+            updatePaginationInfo(currentPage + 1, totalPages);
+        }
+    }
+    
+    function updatePaginationInfo(current, total) {
+        elements.pageInfo.textContent = `صفحه ${current} از ${total}`;
+    }
+
+    // ---------------- نمایش صفحه در ویوئر ----------------
+    function showPageInViewer(index) {
+        saveCurrentPageNotes();
+        currentPageIndex = index;
+        const pagePath = currentBook.pages[index];
+        
+        elements.pageViewerImg.src = '';
+        const loader = document.createElement('div');
+        loader.className = 'loader';
+        elements.imgContainer.appendChild(loader);
+
+        const img = new Image();
+        img.onload = function() {
+            elements.pageViewerImg.src = pagePath;
+            loader.remove();
+            resetZoomAndPosition();
+            showNotification('برای نوشتن روی صفحه کلیک کنید. از اسکرول برای دیدن تمام صفحه استفاده کنید.', 'success', 4000);
+        };
+        img.onerror = function() {
+            elements.pageViewerImg.src = `https://via.placeholder.com/800x600/e74c3c/ffffff?text=تصویر+پیدا+نشد+(${pagePath})`;
+            loader.remove();
+            showNotification(`خطا: تصویر صفحه ${index + 1} یافت نشد.`, 'error');
+        };
+        img.src = pagePath;
+
+        elements.viewerPageInfo.textContent = `صفحه ${index + 1} از ${currentBook.pages.length}`;
+        elements.pageViewerModal.style.display = 'block';
+        document.body.style.overflow = 'hidden';
+        
+        stopPageAudio();
+        
+        elements.lessonBox.style.display = 'none';
+        elements.lessonTitle.textContent = `صفحه ${index + 1}`;
+        elements.lessonDescription.textContent = "";
+        
+        elements.viewerPrevBtn.disabled = index <= 0;
+        elements.viewerNextBtn.disabled = index >= currentBook.pages.length - 1;
+        
+        checkAudioFile(pagePath);
+        clearAndLoadNotes();
+        
+        // نمایش ابزار نوشتن
+        elements.writingTools.style.display = 'flex';
+        
+        // فعال کردن حالت نوشتن
+        isWriteMode = true;
+        elements.writeModeBtn.style.background = '#667eea';
+        elements.writeModeBtn.innerHTML = '✍️ نوشتن (فعال)';
+    }
+
+    function resetZoomAndPosition() {
+        currentZoom = 0.8;
+        elements.zoomWrapper.style.transform = `scale(${currentZoom})`;
+        elements.imgContainer.style.overflow = 'auto';
+        elements.imgContainer.scrollLeft = 0;
+        elements.imgContainer.scrollTop = 0;
+        
+        elements.pageViewerImg.style.maxWidth = '90%';
+        elements.pageViewerImg.style.maxHeight = 'none';
+        elements.pageViewerImg.style.width = 'auto';
+        elements.pageViewerImg.style.height = 'auto';
+        elements.pageViewerImg.style.objectFit = 'contain';
+    }
+
+    function closePageViewer() {
+        saveCurrentPageNotes();
+        elements.pageViewerModal.style.display = 'none';
+        document.body.style.overflow = '';
+        stopPageAudio();
+        elements.writingTools.style.display = 'none';
+        isEditMode = false;
+        isWriteMode = true;
+    }
+
+    function showViewerPrevPage() {
+        if (currentPageIndex > 0) showPageInViewer(currentPageIndex - 1);
+    }
+
+    function showViewerNextPage() {
+        if (currentPageIndex < currentBook.pages.length - 1) showPageInViewer(currentPageIndex + 1);
+    }
+
+    // ---------------- نوشتن روی صفحه ----------------
+    function handleCanvasClick(event) {
+        if (!isWriteMode) {
+            showNotification('لطفاً ابتدا حالت نوشتن را فعال کنید', 'error');
+            return;
+        }
+        
+        if (event.target.classList.contains('page-text-span')) {
+            return;
+        }
+        
+        const imgRect = elements.pageViewerImg.getBoundingClientRect();
+        const containerRect = elements.imgContainer.getBoundingClientRect();
+        const scrollX = elements.imgContainer.scrollLeft;
+        const scrollY = elements.imgContainer.scrollTop;
+        
+        const x = (event.clientX - imgRect.left + scrollX) / currentZoom;
+        const y = (event.clientY - imgRect.top + scrollY) / currentZoom;
+        
+        createTextInput(x, y);
+    }
+
+    function createTextInput(x, y) {
+        const input = document.createElement('input');
+        input.type = 'text';
+        input.className = 'page-text-input';
+        input.style.left = `${x}px`;
+        input.style.top = `${y}px`;
+        input.style.color = selectedTextColor;
+        input.placeholder = 'متن خود را بنویسید...';
+        input.style.zIndex = '1000';
+
+        elements.writingLayer.appendChild(input);
+        input.focus();
+
+        const saveNote = () => {
+            const text = input.value.trim();
+            if (text) {
+                input.remove();
+                createTextSpan(x, y, text, selectedTextColor);
+                const pageId = `${currentBookKey}-${currentPageIndex}`;
+                if (!pageNotes[pageId]) pageNotes[pageId] = [];
+                pageNotes[pageId].push({ text, x, y, color: selectedTextColor });
+                showNotification('یادداشت ذخیره شد', 'success');
+            } else {
+                input.remove();
+            }
+        };
+
+        input.addEventListener('blur', saveNote);
+        input.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter') {
+                e.preventDefault();
+                input.blur();
+            }
+        });
+    }
+    
+    function createTextSpan(x, y, text, color = '#000000') {
+        const span = document.createElement('span');
+        span.className = 'page-text-span';
+        span.textContent = text;
+        span.style.left = `${x}px`;
+        span.style.top = `${y}px`;
+        span.style.color = color;
+        span.style.zIndex = '100';
+        
+        if (isEditMode) {
+            span.addEventListener('dblclick', () => {
+                span.remove();
+                createTextInput(x, y);
+            });
+        }
+        
+        elements.writingLayer.appendChild(span);
+    }
+
+    function clearAndLoadNotes() {
+        elements.writingLayer.innerHTML = '';
+        const pageId = `${currentBookKey}-${currentPageIndex}`;
+        if (pageNotes[pageId]) {
+            pageNotes[pageId].forEach(note => {
+                createTextSpan(note.x, note.y, note.text, note.color || '#000000');
+            });
+        }
+    }
+
+    function saveCurrentPageNotes() {
+        const pageId = `${currentBookKey}-${currentPageIndex}`;
+        const currentNotesOnPage = [];
+        elements.writingLayer.querySelectorAll('.page-text-span').forEach(span => {
+            currentNotesOnPage.push({
+                text: span.textContent,
+                x: parseFloat(span.style.left),
+                y: parseFloat(span.style.top),
+                color: span.style.color || '#000000'
+            });
+        });
+        if(currentNotesOnPage.length > 0) {
+            pageNotes[pageId] = currentNotesOnPage;
+        } else {
+            delete pageNotes[pageId];
+        }
+        saveAllNotes();
+    }
+
+    function saveAllNotes() {
+        localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(pageNotes));
+    }
+
+    function loadAllNotes() {
+        const saved = localStorage.getItem(NOTES_STORAGE_KEY);
+        if (saved) {
+            try {
+                pageNotes = JSON.parse(saved);
+            } catch (e) {
+                console.error("Failed to load page notes", e);
+                pageNotes = {};
+            }
+        }
+    }
+
+    // ---------------- Writing Tools Functions ----------------
+    function clearPageNotes() {
+        if (confirm('آیا مطمئن هستید که می‌خواهید تمام یادداشت‌های این صفحه را پاک کنید؟')) {
+            elements.writingLayer.innerHTML = '';
+            const pageId = `${currentBookKey}-${currentPageIndex}`;
+            delete pageNotes[pageId];
+            saveAllNotes();
+            showNotification('یادداشت‌ها پاک شدند', 'success');
+        }
+    }
+
+    function toggleEditMode() {
+        isEditMode = !isEditMode;
+        if (isEditMode) {
+            elements.editModeBtn.style.background = '#ff4757';
+            elements.editModeBtn.innerHTML = '✏️ خروج از ویرایش';
+            showNotification('حالت ویرایش فعال شد - برای ویرایش یادداشت‌ها روی آن‌ها دوبار کلیک کنید', 'success');
+        } else {
+            elements.editModeBtn.style.background = '#f093fb';
+            elements.editModeBtn.innerHTML = '✏️ ویرایش';
+            showNotification('حالت ویرایش غیرفعال شد', 'success');
+        }
+    }
+
+    function toggleWriteMode() {
+        isWriteMode = !isWriteMode;
+        if (isWriteMode) {
+            elements.writeModeBtn.style.background = '#667eea';
+            elements.writeModeBtn.innerHTML = '✍️ نوشتن (فعال)';
+            showNotification('حالت نوشتن فعال است - روی صفحه کلیک کنید تا یادداشت جدید اضافه کنید', 'success');
+        } else {
+            elements.writeModeBtn.style.background = '#667eea';
+            elements.writeModeBtn.innerHTML = '✍️ نوشتن';
+            showNotification('حالت نوشتن غیرفعال شد', 'success');
+        }
+    }
+
+    // ---------------- اعلان‌ها ----------------
+    function showNotification(message, type = 'info', duration = 3000) {
+        const notif = document.createElement('div');
+        notif.className = `notification ${type}`;
+        notif.textContent = message;
+        document.body.appendChild(notif);
+
+        setTimeout(() => {
+            notif.classList.add('show');
+        }, 10);
+        
+        setTimeout(() => {
+            notif.classList.remove('show');
+            setTimeout(() => {
+                if (notif.parentNode) {
+                    notif.parentNode.removeChild(notif);
+                }
+            }, 300);
+        }, duration);
+    }
+   
+    // ---------------- داستان‌پردازی ----------------
+    function generateStoryForPage(bookKey, pageIndex) {
+        const pageNumber = pageIndex + 1;
+        const bookTitle = booksData[bookKey].title;
+        let storyContent = "";
+        switch(bookKey) {
+            case "riazi": 
+                storyContent = `در صفحه‌ی ${pageNumber} از کتاب ریاضی، ما با دنیای اعداد و اشکال آشنا می‌شویم. یک معمای جالب منتظر ماست که با کمک دوستانمان آن را حل می‌کنیم و به قدرت ریاضی پی می‌بریم! 🧮✨`; 
+                break;
+            case "farsi": 
+                storyContent = `در صفحه‌ی ${pageNumber} از کتاب فارسی، سفری به دنیای کلمات و داستان‌های زیبا داریم. ما با قهرمانان داستان دوست می‌شویم و از ادبیات ایران لذت می‌بریم. 📚🌟`; 
+                break;
+            case "oloom": 
+                storyContent = `در صفحه‌ی ${pageNumber} از کتاب علوم، کنجکاوی ما بیدار می‌شود. ما درباره‌ی طبیعت، حیوانات و گیاهان چیزهای جدیدی یاد می‌گیریم و آزمایش‌های جالبی انجام می‌دهیم. 🌱🔬`; 
+                break;
+            default: 
+                storyContent = `در صفحه‌ی ${pageNumber} از کتاب ${bookTitle}، ماجرایی هیجان‌انگیز آغاز می‌شود. ما با مفاهیم جدید آشنا می‌شویم و با انگیزه‌ای تازه به یادگیری ادامه می‌دهیم. 🌟`;
+        }
+        return storyContent;
+    }
+
+    function createStory() {
+        if (!currentBookKey) { 
+            showNotification('لطفاً ابتدا یک صفحه را باز کنید.', 'error'); 
+            return; 
+        }
+        const storyText = generateStoryForPage(currentBookKey, currentPageIndex);
+        elements.storyBox.innerHTML = `
+            <h3>📖 داستان این صفحه</h3>
+            <p>${storyText}</p>
+        `;
+        elements.storyBox.style.display = 'block';
+        localStorage.setItem('lastStory', storyText);
+    }
+
+    function playStory() {
+        const storyText = localStorage.getItem('lastStory');
+        if (!storyText) { 
+            showNotification('هیچ داستانی برای پخش وجود ندارد.', 'error'); 
+            return; 
+        }
+        const utterance = new SpeechSynthesisUtterance(storyText);
+        utterance.lang = 'fa-IR';
+        if (persianVoice) utterance.voice = persianVoice;
+        window.speechSynthesis.speak(utterance);
+    }
+
+    // ---------------- پروفایل ----------------
+    function handleProfileImageUpload(e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return showNotification('لطفاً یک فایل تصویری معتبر انتخاب کنید', 'error');
+        const reader = new FileReader();
+        reader.onload = ev => {
+            elements.profileAvatar.innerHTML = `<img src="${ev.target.result}" alt="Profile">`;
+            studentProgress.profileImage = ev.target.result;
+            showNotification('عکس پروفایل با موفقیت آپلود شد!', 'success');
+            saveStudentProgress();
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function handleProfileImageUploadFromModal(e) {
+        const file = e.target.files[0];
+        if (!file || !file.type.startsWith('image/')) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+            elements.profileAvatar.innerHTML = `<img src="${ev.target.result}" alt="Profile">`;
+            studentProgress.profileImage = ev.target.result;
+        };
+        reader.readAsDataURL(file);
+    }
+
+    function openProfileModal() {
+        elements.studentNameInput.value = studentProgress.name;
+        elements.profileModal.style.display = 'flex';
+    }
+
+    function closeProfileModal() {
+        elements.profileModal.style.display = 'none';
+    }
+
+    function saveProfile() {
+        const newName = elements.studentNameInput.value.trim();
+        if (!newName) return showNotification('لطفاً نام خود را وارد کنید', 'error');
+        studentProgress.name = newName;
+        elements.studentName.textContent = newName;
+        saveStudentProgress();
+        showNotification('پروفایل با موفقیت به‌روزرسانی شد!', 'success');
+        closeProfileModal();
+    }
+
+    function checkUserProfile() {
+        if (studentProgress.name) elements.studentName.textContent = studentProgress.name;
+        if (studentProgress.profileImage) elements.profileAvatar.innerHTML = `<img src="${studentProgress.profileImage}" alt="Profile">`;
+    }
+
+    function loadStudentProgress() {
+        const saved = localStorage.getItem('studentProgress');
+        if (saved) {
+            try { 
+                studentProgress = JSON.parse(saved); 
+            } catch (e) { 
+                console.error("Failed to load student progress", e); 
+            }
+        }
+    }
+
+    function saveStudentProgress() {
+        localStorage.setItem('studentProgress', JSON.stringify(studentProgress));
+    }
+
+    function stopAudio() {
+        if (currentHowl) {
+            currentHowl.stop();
+        }
+        if (currentUtterance) {
+            speechSynthesis.cancel();
+            currentUtterance = null;
+        }
+        elements.audioStatus.textContent = 'پخش متوقف شد';
+    }
+
+    // ---------------- شروع اپلیکیشن ----------------
+    document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+
+</html>
+
